@@ -10,9 +10,31 @@ config_version=5
 
 [application]
 
-config/name="LJ Engine Godot"
+config/name="LJ Engine"
+run/main_scene="uid://hwdue444vuq5"
 config/features=PackedStringArray("4.6", "Mobile")
 config/icon="res://icon.svg"
+
+[autoload]
+
+FunkinGame="*res://Scripts/Backend/FunkinGame.gd"
+Conductor="*res://Scripts/Backend/Conductor.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+
+[file_customization]
+
+folder_colors={
+"res://Assets/Resources/": "red",
+"res://Scenes/": "green",
+"res://Scripts/": "orange"
+}
 
 [physics]
 
