@@ -24,8 +24,9 @@ extends Node
 # Everything else is calculated based on the current Time Signature, and Song's Position.
 
 # Also this entire code only relies on 3 division calculations, and 3 calls of `floor` every frame.
-# Though, it has `cur_step_float` and `cur_step`!! It's as efficient as possible with 
+# Though, it has `cur_step_float` and `cur_step`!! It's as efficient as possible with
 
+#region Signals
 signal on_step_hit(step:int)## Emitted when the [member cur_step] changes
 signal on_beat_hit(beat:int)## Emitted when the [member cur_beat] changes
 signal on_measure_hit(measure:int)## Emitted when the [member cur_measure] changes
@@ -37,7 +38,9 @@ signal on_start()## Emitted when we start the audio for the [Conductor]
 signal on_pause()## Emitted when we pause the audio for the [Conductor]
 signal on_resume()## Emitted when we resume the audio for the [Conductor]
 signal on_conductor_finished()## Emitted when the audio finishes for the [Conductor]
+#endregion
 
+#region Magic Time Signature Formula Calculations and Variables
 var beats_per_measure:int = 4:## Number of beats per measure[br](value/4 in Time Signature)
 	set(v):
 		on_time_signature_change.emit(v)
@@ -55,42 +58,33 @@ var bpm:float = 100:## Beats Per Minute.
 
 var cur_step_float:float = 0:## Current Step as a [float]. See [member cur_step] for the [int] value
 	set(v):
-		if (v >= cur_step+1): on_step_hit.emit(cur_step)
+		if (v >= cur_step): on_step_hit.emit(cur_step)
 		cur_step_float = v
 var cur_step:int:## Current Step as a [int]. See [member cur_step_float] for the [float] value
-	get: return floor(cur_step_float)
+	get: return ceil(cur_step_float)
 
 var cur_beat_float:float = 0:## Current Beat as a [float]. See [member cur_beat] for the [int] value
 	set(v):
-		if (v >= cur_beat+1): on_beat_hit.emit(cur_beat)
+		if (v >= cur_beat): on_beat_hit.emit(cur_beat)
 		cur_beat_float = v
 var cur_beat:int:## Current Beat as a [int]. See [member cur_beat_float] for the [float] value
-	get: return floor(cur_beat_float)
+	get: return ceil(cur_beat_float)
 
 var cur_measure_float:float = 0:## Current Measure as a [float]. See [member cur_measure] for the [int] value
 	set(v):
-		if (v >= cur_measure+1): on_measure_hit.emit(cur_measure)
+		if (v >= cur_measure): on_measure_hit.emit(cur_measure)
 		cur_measure_float = v
 var cur_measure:int:## Current Measure as a [int]. See [member cur_measure_float] for the [float] value
-	get: return floor(cur_measure_float)
-
+	get: return ceil(cur_measure_float)
 
 var step_crotchet:float:## Time per step, in milliseconds
 	get: return 15000 / bpm
 
 var crotchet:float:## Time per beat, in milliseconds
 	get: return (15000 * steps_per_beat) / bpm
+#endregion
 
-var offset:float = 0## Offset in milliseconds
-
-var song_position:float:## Current position in milliseconds.
-	get: return ((playback_position + AudioServer.get_time_since_last_mix())*1000) - offset
-
-## Used for checking actual position, [member song_position] is used for exact current time.
-var playback_position:float:
-	get: return _audio_player.get_playback_position()
-	set(v): _audio_player.seek(v) # Really you shouldn't be able to set it, but what the heck lol
-
+#region Audio Bus / Playback Position
 ## [AudioStream] that will be played by [member _audio_player][br]
 ## If Audio has a BPM attached to it, it will update [member bpm] automatically
 var audio_stream:AudioStream:
@@ -99,25 +93,52 @@ var audio_stream:AudioStream:
 		_audio_player.stream = v
 		bpm = _audio_player.stream.bpm
 
-var audio_bus:StringName:
+var audio_bus:StringName:## [AudioStream]'s Audio Bus.
 	get: return _audio_player.bus
 	set(v): _audio_player.bus = v
 
 var _audio_player:AudioStreamPlayer = AudioStreamPlayer.new()
+
+var offset:float = 0## Offset in milliseconds
+## Current position in milliseconds.
+var song_position:float:
+	get: return ((playback_position + (AudioServer.get_time_since_last_mix() if !paused else 0.0))*1000) - offset
+
+## Used for checking actual position, [member song_position] is used for exact current time with an offset.
+var playback_position:float:
+	get: return _audio_player.get_playback_position()
+	set(v): _audio_player.seek(v) # Really you shouldn't be able to set it, but what the heck lol
+
+## Returns the current length of the [AudioStream], in Seconds.
+var length:float:
+	get: return _audio_player.stream.get_length()
+
+##A 0 - 1 range, 0 being the start, and 1 being finished.[br]
+## Is not based off of [member song_position], but rather the internal position.
+var percent:float:
+	get: return (playback_position / length)
+#endregion
+
 func _init() -> void:
 	audio_bus = &"Music"
 	_audio_player.finished.connect(finished)
 	add_child(_audio_player)
 
 func _ready() -> void:
-	# This is for debugging, in real case you set `_audio_player` directly.
-	audio_stream = (load("res://Assets/trinity-inst.ogg") as AudioStreamOggVorbis)
+	# This is for debugging, in real cse you set `_audio_player` directly.
+	audio_stream = (load("res://assets/songs/vindication/audio/Inst.ogg") as AudioStreamOggVorbis)
+	
+	var temp:AudioStreamPlayer = AudioStreamPlayer.new()
+	temp.stream = (load("res://assets/songs/vindication/audio/Voices.ogg") as AudioStreamOggVorbis)
+	temp.bus = audio_bus
+	add_child(temp)
+	
 	play()
 
 func _process(_delta: float) -> void:
 	if paused or !has_started: return # No need to calculate if we aren't progressing lol
 	cur_step_float = song_position / step_crotchet
-	cur_beat_float = cur_step_float / steps_per_beat;
+	cur_beat_float = cur_step_float / steps_per_beat
 	cur_measure_float = cur_beat_float / beats_per_measure
 
 var paused:bool:##Setting this directly will pause or resume the audio. You can also call [member pause()] / [member resume()] if you really want to.
@@ -134,8 +155,6 @@ func play() -> void:## Starts playing the audio for the conductor
 	_audio_player.play()
 	on_start.emit()
 
-func pause() -> void: paused = true ## Really you shouldn't call this, see [member paused] for just setting it directly
-func resume() -> void: paused = false ## Really you shouldn't call this, see [member paused] for just setting it directly
 func stop() -> void: _audio_player.stop()## Stops the audio from playing.
 
 func finished() -> void: on_conductor_finished.emit()## When the audio is [finished] playeing
