@@ -10,8 +10,10 @@ static var RENDER_COLOR:Color = ProjectSettings.get_setting("engine/default_bg_c
 var ui_layer:CanvasLayer = CanvasLayer.new()
 static var UI_LAYER:CanvasLayer:
 	get: return instance.ui_layer
-	set(value): return
 
+var fps_counter:FPS = FPS.new()
+static var FPS_COUNTER:FPS:
+	get: return instance.fps_counter
 
 func _init() -> void:
 	if instance != null:
@@ -21,6 +23,7 @@ func _init() -> void:
 	RENDER_COLOR = RENDER_COLOR
 	
 	add_child(ui_layer); ui_layer.name = "UILayer"
+	ui_layer.add_child(fps_counter)
 
 func _ready() -> void:
 	disable_all_physics()

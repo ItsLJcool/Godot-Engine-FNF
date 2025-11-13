@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://ddqpfsoni2yey"]
+
+[ext_resource type="Script" uid="uid://18atdggc1eo0" path="res://scripts/backend/game/StrumLine.gd" id="1_nxnpu"]
+
+[node name="StrumLine" type="Node2D" unique_id=1799600949]
+script = ExtResource("1_nxnpu")

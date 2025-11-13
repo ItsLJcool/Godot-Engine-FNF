@@ -56,26 +56,17 @@ var bpm:float = 100:## Beats Per Minute.
 		bpm = v
 		on_bpm_change.emit(v)
 
-var cur_step_float:float = 0:## Current Step as a [float]. See [member cur_step] for the [int] value
-	set(v):
-		if (v >= cur_step): on_step_hit.emit(cur_step)
-		cur_step_float = v
+var cur_step_float:float = 0## Current Step as a [float]. See [member cur_step] for the [int] value
 var cur_step:int:## Current Step as a [int]. See [member cur_step_float] for the [float] value
-	get: return ceil(cur_step_float)
+	get: return floor(cur_step_float)
 
-var cur_beat_float:float = 0:## Current Beat as a [float]. See [member cur_beat] for the [int] value
-	set(v):
-		if (v >= cur_beat): on_beat_hit.emit(cur_beat)
-		cur_beat_float = v
+var cur_beat_float:float = 0## Current Beat as a [float]. See [member cur_beat] for the [int] value
 var cur_beat:int:## Current Beat as a [int]. See [member cur_beat_float] for the [float] value
-	get: return ceil(cur_beat_float)
+	get: return floor(cur_beat_float)
 
-var cur_measure_float:float = 0:## Current Measure as a [float]. See [member cur_measure] for the [int] value
-	set(v):
-		if (v >= cur_measure): on_measure_hit.emit(cur_measure)
-		cur_measure_float = v
+var cur_measure_float:float = 0## Current Measure as a [float]. See [member cur_measure] for the [int] value
 var cur_measure:int:## Current Measure as a [int]. See [member cur_measure_float] for the [float] value
-	get: return ceil(cur_measure_float)
+	get: return floor(cur_measure_float)
 
 var step_crotchet:float:## Time per step, in milliseconds
 	get: return 15000 / bpm
@@ -102,7 +93,7 @@ var _audio_player:AudioStreamPlayer = AudioStreamPlayer.new()
 var offset:float = 0## Offset in milliseconds
 ## Current position in milliseconds.
 var song_position:float:
-	get: return ((playback_position + (AudioServer.get_time_since_last_mix() if !paused else 0.0))*1000) - offset
+	get: return (playback_position*1000) - offset
 
 ## Used for checking actual position, [member song_position] is used for exact current time with an offset.
 var playback_position:float:
@@ -127,19 +118,28 @@ func _init() -> void:
 func _ready() -> void:
 	# This is for debugging, in real cse you set `_audio_player` directly.
 	audio_stream = (load("res://assets/songs/vindication/audio/Inst.ogg") as AudioStreamOggVorbis)
+	#_audio_player.volume_db = -INF
 	
 	var temp:AudioStreamPlayer = AudioStreamPlayer.new()
 	temp.stream = (load("res://assets/songs/vindication/audio/Voices.ogg") as AudioStreamOggVorbis)
 	temp.bus = audio_bus
 	add_child(temp)
-	
 	play()
+	temp.play()
+	
 
 func _process(_delta: float) -> void:
 	if paused or !has_started: return # No need to calculate if we aren't progressing lol
+	var old_step:int = cur_step
+	
 	cur_step_float = song_position / step_crotchet
 	cur_beat_float = cur_step_float / steps_per_beat
 	cur_measure_float = cur_beat_float / beats_per_measure
+	
+	if old_step != cur_step:
+		on_step_hit.emit(cur_step);
+		if cur_step % steps_per_beat == 0: on_beat_hit.emit(cur_beat);
+		if cur_beat % beats_per_measure == 0: on_measure_hit.emit(cur_measure);
 
 var paused:bool:##Setting this directly will pause or resume the audio. You can also call [member pause()] / [member resume()] if you really want to.
 	get: return _audio_player.stream_paused

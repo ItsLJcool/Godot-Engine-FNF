@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://fwarajhgleht"]
+
+[ext_resource type="SpriteFrames" uid="uid://bvrj4knjk737h" path="res://new_sprite_frames.tres" id="1_dd4cc"]
+[ext_resource type="Script" uid="uid://bnwc4r5wcd2i8" path="res://scripts/backend/game/Character.gd" id="1_lgl34"]
+
+[node name="Character" type="AnimatedSprite2D" unique_id=1209384710]
+sprite_frames = ExtResource("1_dd4cc")
+animation = &"singDOWN"
+script = ExtResource("1_lgl34")

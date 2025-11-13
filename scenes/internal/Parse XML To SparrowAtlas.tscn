@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://br4y0fm7y54sh"]
+
+[ext_resource type="Script" uid="uid://dutqtfuehasjl" path="res://scenes/internal/_script.gd" id="1_3efl0"]
+
+[node name="ParseXmlToSparrowAtlas" type="FileDialog" unique_id=2106541132]
+oversampling_override = 1.0
+title = "Open a File"
+size = Vector2i(1920, 1080)
+visible = true
+file_mode = 0
+filters = PackedStringArray("*.xml")
+script = ExtResource("1_3efl0")

@@ -1,8 +1,7 @@
-[gd_scene load_steps=85 format=3 uid="uid://b02mk33jp5jik"]
+[gd_scene load_steps=84 format=3 uid="uid://b02mk33jp5jik"]
 
-[ext_resource type="Texture2D" uid="uid://b4cvr32ycxomj" path="res://assets/game/notes/default/default.png" id="1_h4dmj"]
+[ext_resource type="Texture2D" uid="uid://b4cvr32ycxomj" path="res://assets/game/notes/default.png" id="1_h4dmj"]
 [ext_resource type="Script" uid="uid://bvi8u7du71atx" path="res://scripts/backend/game/Strum.gd" id="1_m4qrp"]
-[ext_resource type="Resource" uid="uid://pjjv2dowqjgn" path="res://assets/game/notes/default/default.res" id="3_wi8m6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cgvlj"]
 atlas = ExtResource("1_h4dmj")
@@ -538,7 +537,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_ymqex")
 }],
 "loop": false,
-"name": &"left end hold",
+"name": &"left hold end",
 "speed": 24.0
 }, {
 "frames": [{
@@ -802,9 +801,6 @@ animations = [{
 
 [node name="Strum" type="AnimatedSprite2D" unique_id=593080690]
 sprite_frames = SubResource("SpriteFrames_osjap")
-animation = &"down hold end"
+animation = &"arrow-left"
+frame_progress = 1.0
 script = ExtResource("1_m4qrp")
-sparrow_atlas = ExtResource("3_wi8m6")
-_xml_path = "res://assets/game/notes/default/default.xml"
-
-[node name="Notes" type="Node2D" parent="." unique_id=1613715578]

@@ -1,16 +1,16 @@
-@tool
 class_name SparrowAtlas extends Resource
 
 # TODO: Make it copy the texture and tell SpriteFrames to reference this internal texture...??
 var texture:CompressedTexture2D = null
 @export var sprite_frames:SpriteFrames = SpriteFrames.new()
+@export var rect_offset:Vector2 = Vector2.ONE
 
 static func load_from_xml(source_file:String) -> SparrowAtlas:
 	source_file.replace('res://', '')
 	
 	var sparrow_atlas:SparrowAtlas = SparrowAtlas.new()
 	if not FileAccess.file_exists(source_file):
-		print('File not found at path "%s"!' % source_file)
+		push_warning('File not found at path "%s"!' % source_file)
 		return sparrow_atlas
 	
 	var _sprite_frames = sparrow_atlas.sprite_frames
@@ -32,12 +32,14 @@ static func load_from_xml(source_file:String) -> SparrowAtlas:
 
 		if node_name == 'textureatlas':
 			var image_name: StringName = xml.get_named_attribute_value_safe('imagePath')
-			if image_name.length() <= 0: image_name = source_file.get_file().replace(".xml", ".png")
-			var image_path: String = '%s/%s' % [source_file.get_base_dir(), image_name]
+			var xml_image_path: String = '%s/%s' % [source_file.get_base_dir(), image_name]
+			var image_path: String = '%s/%s' % [source_file.get_base_dir(), source_file.get_file().replace(".xml", ".png")]
 
 			if not FileAccess.file_exists(image_path):
-				print('Image not found at imagePath (%s)!' % image_name)
-				return sparrow_atlas
+				image_path = xml_image_path
+				if not FileAccess.file_exists(image_path):
+					push_warning('Image not found at imagePath (%s)!' % image_name)
+					return sparrow_atlas
 
 			sparrow_atlas.texture = \
 			ResourceLoader.load(image_path, 'CompressedTexture2D', ResourceLoader.CACHE_MODE_IGNORE)
