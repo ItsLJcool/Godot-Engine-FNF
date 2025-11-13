@@ -805,5 +805,8 @@ sprite_frames = SubResource("SpriteFrames_wgt6j")
 animation = &"left"
 frame_progress = 1.0
 script = ExtResource("2_x1klh")
-sus_length = 550.0
-use_sustain_texture = null
+sus_length = 15.0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=344578618]
+offset_right = 343.0
+offset_bottom = 302.0

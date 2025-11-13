@@ -133,6 +133,7 @@ func reload_note_anims() -> void: ## Reloads the note's textures
 		sustain.texture = sprite_frames.get_frame_texture("%s hold piece" % dir_name, 0)
 		sustain.stretch_mode = TextureRect.STRETCH_TILE
 	
+	sustain.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	var end_tex := AtlasTexture.new()
 	end_tex.filter_clip = true
 	end_tex.atlas = sprite_frames.get_frame_texture("%s hold end" % dir_name, 0)
