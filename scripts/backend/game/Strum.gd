@@ -13,8 +13,7 @@ var notes_group:Node2D = Node2D.new()
 
 var cpu:bool = true
 
-var scroll_speed:float = 1.5:
-	set(v): scroll_speed = abs(v)
+var scroll_speed:float = 1.5
 
 enum Direction { ## The direction of the Strum enum
 	LEFT = 0,

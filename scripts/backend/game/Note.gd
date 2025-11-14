@@ -19,20 +19,22 @@ var is_sustain_note:bool = false: ## If the note should have a sustain and end t
 @export var sus_length:float = 0:
 	set(v):
 		sus_length = abs(v)
-		is_sustain_note = (v > 0.0)
+		is_sustain_note = (sus_length > 0.0)
 		if !sustain or !end: return
 		_set_sus_displacement(v)
 
 func _set_sus_displacement(v:float) -> void:
 	var end_size:Vector2 = end.texture.get_size()
-	end.position.y = v - end_size.y
+	var is_flipped:bool = (v < 0.0)
+	end.position.y = abs(v) - end_size.y
 	end.offset.y = -1 # for any floating point rounding errors :)
 	
 	sustain.size = Vector2(end_size.x, end.position.y)
 	sustain.position = Vector2.ZERO
 	
+	clip_rect.rotation_degrees = 0 if !is_flipped else 180
 	clip_rect.size = sustain.size; clip_rect.size.y += end_size.y
-	clip_rect.position.x = -clip_rect.size.x * 0.5
+	clip_rect.position.x = -clip_rect.size.x * 0.5 if !is_flipped else clip_rect.size.x * 0.5
 
 var can_be_hit:bool = false ## If the note can be hit when in range of the Static Strum
 var too_late:bool = false ## If the note was too late to be hit

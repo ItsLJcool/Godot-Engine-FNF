@@ -800,13 +800,10 @@ animations = [{
 }]
 
 [node name="Note" type="AnimatedSprite2D" unique_id=2008607515]
+self_modulate = Color(1, 1, 1, 0.3372549)
 z_index = 1
 sprite_frames = SubResource("SpriteFrames_wgt6j")
 animation = &"left"
 frame_progress = 1.0
 script = ExtResource("2_x1klh")
-sus_length = 15.0
-
-[node name="TextureRect" type="TextureRect" parent="." unique_id=344578618]
-offset_right = 343.0
-offset_bottom = 302.0
+sus_length = 150.0
