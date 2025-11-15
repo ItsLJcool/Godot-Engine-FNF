@@ -105,10 +105,7 @@ func _update_sustain() -> void:
 	if was_good_hit:
 		_set_sus_displacement(((sus_length + time) - Conductor.song_position) * _scroll_length)
 		global_position = strum.global_position
-		clip_rect.global_position.y = strum.global_position.y
-	else:
-		_set_sus_displacement(sus_length * _scroll_length)
-		clip_rect.global_position.y = global_position.y
+	else: _set_sus_displacement(sus_length * _scroll_length)
 
 # Initalize shit here
 
