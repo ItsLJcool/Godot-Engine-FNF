@@ -81,7 +81,7 @@ func _update_note() -> void:
 	self.position.y = (time - Conductor.song_position) * _scroll_length
 	
 	if (!strum): return
-	global_position.x = strum.global_position.x
+	#global_position.x = strum.global_position.x
 	
 	can_be_hit = (
 		(time + sus_length) > Conductor.song_position - (strum.hit_window * strum.late_press_window)
@@ -104,6 +104,7 @@ func _update_note() -> void:
 func _update_sustain() -> void:
 	if was_good_hit:
 		_set_sus_displacement(((sus_length + time) - Conductor.song_position) * _scroll_length)
+		global_position = strum.global_position
 		clip_rect.global_position.y = strum.global_position.y
 	else:
 		_set_sus_displacement(sus_length * _scroll_length)
@@ -136,26 +137,32 @@ func reload_note_anims() -> void: ## Reloads the note's textures
 		sustain.stretch_mode = TextureRect.STRETCH_TILE
 	
 	sustain.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	
 	var end_tex := AtlasTexture.new()
 	end_tex.filter_clip = true
 	end_tex.atlas = sprite_frames.get_frame_texture("%s hold end" % dir_name, 0)
 	end.texture = end_tex
-	_set_sus_displacement(sus_length)
 	
+	_set_sus_displacement(sus_length)
+
 func _init(_strum:Strum = null):
 	if _strum: strum = _strum
 	self.z_index = 1
 	clip_rect.z_index = -1
-	add_child(clip_rect)
-	clip_rect.add_child(sustain)
-	clip_rect.add_child(end)
 	
 	clip_rect.clip_contents = true
 	sustain.clip_contents = true
 	end.centered = false
+	
+	add_child(clip_rect)
+	clip_rect.add_child(sustain)
+	clip_rect.add_child(end)
+	
 	reload_note_anims()
 	
 	if !Engine.is_editor_hint(): position.y -= 9999
+
+
 
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint(): return

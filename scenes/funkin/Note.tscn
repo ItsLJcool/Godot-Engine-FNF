@@ -806,4 +806,4 @@ sprite_frames = SubResource("SpriteFrames_wgt6j")
 animation = &"left"
 frame_progress = 1.0
 script = ExtResource("2_x1klh")
-sus_length = 150.0
+sus_length = 250.0
