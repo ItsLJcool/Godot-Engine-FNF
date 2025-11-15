@@ -800,7 +800,6 @@ animations = [{
 }]
 
 [node name="Note" type="AnimatedSprite2D" unique_id=2008607515]
-self_modulate = Color(1, 1, 1, 0.3372549)
 z_index = 1
 sprite_frames = SubResource("SpriteFrames_wgt6j")
 animation = &"left"

@@ -81,7 +81,6 @@ func _update_note() -> void:
 	self.position.y = (time - Conductor.song_position) * _scroll_length
 	
 	if (!strum): return
-	#global_position.x = strum.global_position.x
 	
 	can_be_hit = (
 		(time + sus_length) > Conductor.song_position - (strum.hit_window * strum.late_press_window)

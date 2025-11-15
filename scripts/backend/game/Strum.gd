@@ -53,12 +53,9 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	
-	
 	if _first_note and (_first_note.time - Conductor.song_position) <= render_limit:
 		spawn_note(notes_to_spawn.pop_front())
 	
-	
-	pass
 
 var notes_to_spawn:Array[ChartNote] = []
 var _first_note:ChartNote:
