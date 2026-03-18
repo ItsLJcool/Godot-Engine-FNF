@@ -12,7 +12,7 @@ position = Vector2(960, 540)
 texture = ExtResource("1_0wfyh")
 
 [node name="FunkinCamera2D" type="Camera2D" parent="." unique_id=1199546242 node_paths=PackedStringArray("focus_marker")]
-position = Vector2(959.03754, 528.7091)
+position = Vector2(960, 540)
 script = ExtResource("2_0wfyh")
 focus_marker = NodePath("../Marker2D")
 metadata/_custom_type_script = "uid://48kia3lguo02"

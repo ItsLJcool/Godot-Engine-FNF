@@ -16,6 +16,7 @@ func _ready() -> void:
 	player = StrumLine.new(chart_test.strumlines[1])
 	player.hud_pos = 0.75
 	player.position.y = 150
+	player.cpu = false
 	
 	add_child(cpu)
 	#add_child(player)

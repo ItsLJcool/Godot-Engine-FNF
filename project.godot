@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="LJ Engine"
+config/name="LJ Engine (4.6)"
 run/main_scene="uid://hwdue444vuq5"
 config/features=PackedStringArray("4.6", "Mobile")
 config/icon="res://icon.svg"
